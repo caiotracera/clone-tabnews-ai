@@ -4,6 +4,12 @@ import styles from "./page.module.css";
 
 export const dynamic = "force-dynamic";
 
+export const metadata = {
+  title: "TabNews — Em construção",
+  description:
+    "Estamos nesse exato momento reconstruindo o TabNews, um lugar na internet para quem trabalha com tecnologia e precisa consumir conteúdos com valor concreto",
+};
+
 export default async function Page() {
   const total = await fetchTotalContents();
 
