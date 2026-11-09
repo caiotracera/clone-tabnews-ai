@@ -10,6 +10,10 @@ describe("parseTotalRows", () => {
     expect(parseTotalRows(new Headers())).toBeNull();
   });
 
+  it("devolve null quando o header está vazio", () => {
+    expect(parseTotalRows(new Headers({ "x-pagination-total-rows": "" }))).toBeNull();
+  });
+
   it("devolve null quando o header não é numérico", () => {
     expect(parseTotalRows(new Headers({ "x-pagination-total-rows": "abc" }))).toBeNull();
   });
