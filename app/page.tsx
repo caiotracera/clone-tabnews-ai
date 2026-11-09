@@ -1,4 +1,5 @@
 import { TABNEWS_URL, fetchTotalContents, formatTotal } from "../lib/tabnews";
+import Confetti from "../components/Confetti";
 import styles from "./page.module.css";
 
 export const dynamic = "force-dynamic";
@@ -8,6 +9,7 @@ export default async function Page() {
 
   return (
     <main className={styles.page}>
+      <Confetti />
       <div className={styles.brand}>
         <svg
           viewBox="0 0 24 24"
