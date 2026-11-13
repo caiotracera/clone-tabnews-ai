@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, render } from "@testing-library/react";
+import { cleanup, render, waitFor } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import Confetti from "./Confetti";
 
@@ -41,11 +41,11 @@ describe("Confetti", () => {
     expect(container.querySelector("canvas")).toBeNull();
   });
 
-  it("anima quando não há preferência por movimento reduzido", () => {
+  it("anima quando não há preferência por movimento reduzido", async () => {
     stubMatchMedia(false);
 
     const { container } = render(<Confetti />);
 
-    expect(container.querySelector("canvas")).not.toBeNull();
+    await waitFor(() => expect(container.querySelector("canvas")).not.toBeNull());
   });
 });

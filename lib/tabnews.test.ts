@@ -36,7 +36,7 @@ describe("formatTotal", () => {
 describe("fetchTotalContents", () => {
   afterEach(() => vi.unstubAllGlobals());
 
-  it("usa strategy=new e lê o header", async () => {
+  it("usa strategy=new, lê o header e revalida após 60 segundos", async () => {
     const fetchMock = vi.fn().mockResolvedValue(
       new Response("[]", { headers: { "x-pagination-total-rows": "31998" } }),
     );
@@ -47,7 +47,8 @@ describe("fetchTotalContents", () => {
     const [url, init] = fetchMock.mock.calls[0];
     expect(String(url)).toContain("strategy=new");
     expect(String(url)).toContain("per_page=1");
-    expect(init.cache).toBe("no-store");
+    expect(init.cache).not.toBe("no-store");
+    expect(init.next).toEqual({ revalidate: 60 });
   });
 
   it("devolve null em resposta de erro", async () => {
