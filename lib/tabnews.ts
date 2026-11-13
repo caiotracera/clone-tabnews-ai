@@ -23,7 +23,7 @@ export function formatTotal(total: number | null): string {
 export async function fetchTotalContents(): Promise<number | null> {
   try {
     const response = await fetch(CONTENTS_URL, {
-      cache: "no-store",
+      next: { revalidate: 60 },
       signal: AbortSignal.timeout(5000),
     });
 
