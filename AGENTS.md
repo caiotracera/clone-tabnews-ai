@@ -1,33 +1,33 @@
 # AGENTS.md
 
-Guia para agentes de IA que trabalharem neste repositório.
+Guide for AI agents working in this repository.
 
-## Visão geral
+## Overview
 
-`clone-tabnews-ai` é um clone do [TabNews](https://www.tabnews.com.br) — a comunidade de
-notícias de tecnologia do Filipe Deschamps — sendo construído com agentes de IA como
-projeto de estudo/prática.
+`clone-tabnews-ai` is a clone of [TabNews](https://www.tabnews.com.br) — Filipe
+Deschamps' technology news community — built with AI agents as a study and
+practice project.
 
-Repositório: `github.com/caiotracera/clone-tabnews-ai`
+Repository: `github.com/caiotracera/clone-tabnews-ai`
 
 ## Stack
 
-- Next.js com App Router
+- Next.js with App Router
 - React
 - TypeScript
 - Node.js
 
-## Comandos
+## Commands
 
 ```bash
-npm run dev     # servidor de desenvolvimento
-npm run build   # build de produção
-npm start       # serve o build (requer build antes)
+npm run dev     # development server
+npm run build   # production build
+npm start       # serves the build (requires a prior build)
 ```
 
-## Convenções
+## Conventions
 
-- Prefira o App Router (`app/`) em vez de `pages/`.
-- `tsconfig.json` usa `strict: false` e `allowJs: true` — não mude essas flags sem pedir.
-- Siga o estilo do código já presente.
-- Arquivos de conteúdo em português do Brasil, seguindo o público do TabNews.
+- Prefer the App Router (`app/`) over `pages/`.
+- `tsconfig.json` uses `strict: false` and `allowJs: true`; ask before changing these flags.
+- Follow the existing code style.
+- All files and content in this repository must be in English.
