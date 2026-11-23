@@ -3,7 +3,9 @@ import { fetchTotalContents, formatTotal, parseTotalRows } from "./tabnews";
 
 describe("parseTotalRows", () => {
   it("lê o total do header", () => {
-    expect(parseTotalRows(new Headers({ "x-pagination-total-rows": "31998" }))).toBe(31998);
+    expect(
+      parseTotalRows(new Headers({ "x-pagination-total-rows": "31998" })),
+    ).toBe(31998);
   });
 
   it("devolve null quando o header falta", () => {
@@ -11,15 +13,21 @@ describe("parseTotalRows", () => {
   });
 
   it("devolve null quando o header está vazio", () => {
-    expect(parseTotalRows(new Headers({ "x-pagination-total-rows": "" }))).toBeNull();
+    expect(
+      parseTotalRows(new Headers({ "x-pagination-total-rows": "" })),
+    ).toBeNull();
   });
 
   it("devolve null quando o header não é numérico", () => {
-    expect(parseTotalRows(new Headers({ "x-pagination-total-rows": "abc" }))).toBeNull();
+    expect(
+      parseTotalRows(new Headers({ "x-pagination-total-rows": "abc" })),
+    ).toBeNull();
   });
 
   it("devolve null quando o valor é negativo", () => {
-    expect(parseTotalRows(new Headers({ "x-pagination-total-rows": "-1" }))).toBeNull();
+    expect(
+      parseTotalRows(new Headers({ "x-pagination-total-rows": "-1" })),
+    ).toBeNull();
   });
 });
 
@@ -37,9 +45,11 @@ describe("fetchTotalContents", () => {
   afterEach(() => vi.unstubAllGlobals());
 
   it("usa strategy=new, lê o header e revalida após 60 segundos", async () => {
-    const fetchMock = vi.fn().mockResolvedValue(
-      new Response("[]", { headers: { "x-pagination-total-rows": "31998" } }),
-    );
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValue(
+        new Response("[]", { headers: { "x-pagination-total-rows": "31998" } }),
+      );
     vi.stubGlobal("fetch", fetchMock);
 
     await expect(fetchTotalContents()).resolves.toBe(31998);
@@ -52,7 +62,10 @@ describe("fetchTotalContents", () => {
   });
 
   it("devolve null em resposta de erro", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("", { status: 500 })));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(new Response("", { status: 500 })),
+    );
     await expect(fetchTotalContents()).resolves.toBeNull();
   });
 

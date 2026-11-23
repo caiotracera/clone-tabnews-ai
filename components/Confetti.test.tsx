@@ -46,6 +46,8 @@ describe("Confetti", () => {
 
     const { container } = render(<Confetti />);
 
-    await waitFor(() => expect(container.querySelector("canvas")).not.toBeNull());
+    await waitFor(() =>
+      expect(container.querySelector("canvas")).not.toBeNull(),
+    );
   });
 });
