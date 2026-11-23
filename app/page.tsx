@@ -1,5 +1,5 @@
-import { TABNEWS_URL, fetchTotalContents, formatTotal } from "../lib/tabnews";
 import Confetti from "../components/Confetti";
+import { fetchTotalContents, formatTotal, TABNEWS_URL } from "../lib/tabnews";
 import styles from "./page.module.css";
 
 export const revalidate = 60;
@@ -36,15 +36,21 @@ export default async function Page() {
       <h1 className={styles.title}>Em construção</h1>
 
       <p className={styles.description}>
-        Estamos nesse exato momento reconstruindo o TabNews, um lugar na internet para quem
-        trabalha com tecnologia e precisa consumir conteúdos com valor concreto
+        Estamos nesse exato momento reconstruindo o TabNews, um lugar na
+        internet para quem trabalha com tecnologia e precisa consumir conteúdos
+        com valor concreto
       </p>
 
       <p className={styles.total}>
         <strong>{formatTotal(total)}</strong> conteúdos publicados no TabNews
       </p>
 
-      <a className={styles.link} href={TABNEWS_URL} target="_blank" rel="noreferrer">
+      <a
+        className={styles.link}
+        href={TABNEWS_URL}
+        target="_blank"
+        rel="noreferrer"
+      >
         Visitar o TabNews
       </a>
     </main>

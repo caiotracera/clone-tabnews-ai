@@ -11,7 +11,8 @@ export default function Confetti() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const update = () => setSize({ width: window.innerWidth, height: window.innerHeight });
+    const update = () =>
+      setSize({ width: window.innerWidth, height: window.innerHeight });
     update();
     window.addEventListener("resize", update);
     return () => window.removeEventListener("resize", update);
@@ -26,7 +27,14 @@ export default function Confetti() {
       numberOfPieces={300}
       recycle={false}
       gravity={0.25}
-      colors={["#4493f8", "#3fb950", "#d29922", "#ab7df8", "#f85149", "#f0f6fc"]}
+      colors={[
+        "#4493f8",
+        "#3fb950",
+        "#d29922",
+        "#ab7df8",
+        "#f85149",
+        "#f0f6fc",
+      ]}
     />
   );
 }
