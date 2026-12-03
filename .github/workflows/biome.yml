@@ -1,0 +1,25 @@
+name: Biome
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: biome-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Lint and format
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # Resolves the Biome version from package-lock.json, so CI matches local.
+      - uses: biomejs/setup-biome@v2
+
+      - run: biome ci --reporter=github .
