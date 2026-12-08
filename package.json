@@ -7,8 +7,9 @@
     "start": "next start",
     "lint": "biome check",
     "format": "biome format --write",
-    "test": "vitest run",
-    "prepare": "husky"
+    "test": "vitest run --exclude 'e2e/**'",
+    "prepare": "husky",
+    "test:e2e": "next build && vitest run e2e"
   },
   "dependencies": {
     "next": "16.2.12",
