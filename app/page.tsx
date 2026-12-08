@@ -5,7 +5,7 @@ import styles from "./page.module.css";
 export const revalidate = 60;
 
 export const metadata = {
-  title: "TabNews — Em breve",
+  title: "TabNews — Em construção",
   description:
     "Estamos nesse exato momento reconstruindo o TabNews, um lugar na internet para quem trabalha com tecnologia e precisa consumir conteúdos com valor concreto",
 };
@@ -33,7 +33,7 @@ export default async function Page() {
         <span>TabNews</span>
       </div>
 
-      <h1 className={styles.title}>Em breve</h1>
+      <h1 className={styles.title}>Em construção</h1>
 
       <p className={styles.description}>
         Estamos nesse exato momento reconstruindo o TabNews, um lugar na
