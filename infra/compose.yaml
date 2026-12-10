@@ -1,0 +1,8 @@
+services:
+  database:
+    image: postgres:19.0-alpine
+    env_file:
+      - ../.env.development
+    ports:
+      # host 5432 is taken by a native Postgres
+      - "5433:5432"
