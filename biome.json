@@ -25,7 +25,18 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "preset": "recommended"
+      "preset": "recommended",
+      "suspicious": {
+        "noConditionalExpect": "error",
+        "noFocusedTests": "error",
+        "noIdenticalTestTitle": "error",
+        "noMisplacedAssertion": "error",
+        "noSkippedTests": "error",
+        "useExpect": "error"
+      },
+      "nursery": {
+        "useValidTestTitle": "error"
+      }
     },
     "domains": {
       "next": "recommended",
