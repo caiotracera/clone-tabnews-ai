@@ -16,8 +16,4 @@ describe("GET /api/v1/status", () => {
       opened_connections: 1,
     });
   });
-
-  it("has no assertions on purpose", async () => {
-    await fetch(`${BASE_URL}/api/v1/status`);
-  });
 });
