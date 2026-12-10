@@ -1,5 +1,5 @@
-import Confetti from "../components/Confetti";
-import { fetchTotalContents, formatTotal, TABNEWS_URL } from "../lib/tabnews";
+import Confetti from "@/components/Confetti";
+import { fetchTotalContents, formatTotal, TABNEWS_URL } from "@/lib/tabnews";
 import styles from "./page.module.css";
 
 export const revalidate = 60;
