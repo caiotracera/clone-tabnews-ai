@@ -23,6 +23,9 @@ Repository: `github.com/caiotracera/clone-tabnews-ai`
 npm run dev     # development server
 npm run build   # production build
 npm start       # serves the build (requires a prior build)
+npm test        # unit tests
+npm run test:e2e  # builds, starts the server and runs e2e tests against it
+docker compose -f infra/compose.yaml up -d  # local Postgres (credentials in .env.development)
 ```
 
 ## Conventions
@@ -31,3 +34,8 @@ npm start       # serves the build (requires a prior build)
 - `tsconfig.json` uses `strict: false` and `allowJs: true`; ask before changing these flags.
 - Follow the existing code style.
 - All files and content in this repository must be in English.
+- Import local modules with the `@/` alias from the repo root (`@/lib/database`),
+  never with `../` paths. Same-folder `./` imports (a colocated test, a CSS module) are fine.
+- Every route (page or API) needs an e2e test in `e2e/` that hits the real
+  production server and the real database. No mocks. The server is started once
+  by `e2e/global-setup.ts`; read its URL with `inject("baseUrl")`.
