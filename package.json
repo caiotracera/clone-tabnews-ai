@@ -12,7 +12,7 @@
     "test:e2e": "next build && vitest run --project e2e"
   },
   "dependencies": {
-    "next": "16.2.12",
+    "next": "16.4.5",
     "pg": "^8.23.1",
     "react": "^19.3.1",
     "react-confetti": "^6.4.0",
