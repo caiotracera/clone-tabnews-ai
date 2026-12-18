@@ -7,12 +7,13 @@
     "start": "next start",
     "lint": "biome check",
     "format": "biome format --write",
-    "test": "vitest run --exclude 'e2e/**'",
+    "test": "vitest run --project unit",
     "prepare": "husky",
-    "test:e2e": "next build && vitest run e2e"
+    "test:e2e": "next build && vitest run --project e2e"
   },
   "dependencies": {
     "next": "16.2.12",
+    "pg": "^8.23.1",
     "react": "^19.3.1",
     "react-confetti": "^6.4.0",
     "react-dom": "^19.3.1"
@@ -21,6 +22,7 @@
     "@biomejs/biome": "2.6.8",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^24",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "husky": "9.1.7",
     "jsdom": "^31.0.0",

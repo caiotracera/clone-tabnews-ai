@@ -14,6 +14,21 @@ jobs:
   test:
     name: Unit and e2e
     runs-on: ubuntu-latest
+    services:
+      # Same image, port and credentials as infra/compose.yaml and .env.development.
+      database:
+        image: postgres:19.0-alpine
+        env:
+          POSTGRES_USER: local_user
+          POSTGRES_PASSWORD: local_password
+          POSTGRES_DB: local_db
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 10
     steps:
       - uses: actions/checkout@v7
         with:
