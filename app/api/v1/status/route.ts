@@ -3,10 +3,10 @@ import { query } from "@/lib/database";
 export async function GET() {
   const version = await query("SHOW server_version;");
   const maxConnections = await query("SHOW max_connections;");
-  const openedConnections = await query({
-    text: "SELECT count(*)::int AS count FROM pg_stat_activity WHERE datname = $1;",
-    values: [process.env.POSTGRES_DB],
-  });
+  // current_database() works whether we connected via DATABASE_URL or POSTGRES_DB.
+  const openedConnections = await query(
+    "SELECT count(*)::int AS count FROM pg_stat_activity WHERE datname = current_database();",
+  );
 
   return Response.json({
     updated_at: new Date().toISOString(),
