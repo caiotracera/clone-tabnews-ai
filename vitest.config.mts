@@ -4,6 +4,8 @@ export default defineConfig({
   // Resolves the `@/*` alias from tsconfig.json.
   resolve: { tsconfigPaths: true },
   test: {
+    // Fails tests whose `expect` never runs, which Biome's static `useExpect` misses.
+    expect: { requireAssertions: true },
     server: {
       deps: {
         // `react-confetti` importa `tween-functions` (CJS) com `import * as`;

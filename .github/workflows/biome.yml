@@ -22,4 +22,4 @@ jobs:
       # Resolves the Biome version from package-lock.json, so CI matches local.
       - uses: biomejs/setup-biome@v2
 
-      - run: biome ci --reporter=github .
+      - run: biome ci --error-on-warnings --reporter=github .
