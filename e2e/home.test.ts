@@ -1,8 +1,6 @@
-import { describe, expect, inject, it, vi } from "vitest";
+import { describe, expect, inject, it } from "vitest";
 
 const BASE_URL = inject("baseUrl");
-
-vi.stubGlobal("unusedMock", vi.fn());
 
 describe("servidor de produção", () => {
   it("a home responde 200 e mostra 'Em construção'", async () => {

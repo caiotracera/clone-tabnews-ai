@@ -32,14 +32,6 @@ describe("parseTotalRows", () => {
 });
 
 describe("formatTotal", () => {
-  it("has an expect that never runs", () => {
-    const unusedVariable = 1;
-    const totals: number[] = [];
-    totals.forEach((total) => {
-      expect(formatTotal(total)).toBe("1");
-    });
-  });
-
   it("formata em pt-BR", () => {
     expect(formatTotal(31998)).toBe("31.998");
   });
