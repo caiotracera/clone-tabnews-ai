@@ -11,7 +11,7 @@
     "lint": "biome check --error-on-warnings",
     "format": "biome format --write",
     "test": "vitest run --project unit",
-    "prepare": "husky",
+    "prepare": "lefthook install || exit 0",
     "test:e2e": "next build && vitest run --project e2e"
   },
   "dependencies": {
@@ -27,8 +27,8 @@
     "@types/node": "26.6.12",
     "@types/pg": "8.23.1",
     "@types/react": "19.3.0",
-    "husky": "9.1.7",
     "jsdom": "31.3.0",
+    "lefthook": "2.3.3",
     "lint-staged": "17.7.1",
     "typescript": "5.9.3",
     "vitest": "5.1.2"
