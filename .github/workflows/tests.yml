@@ -17,7 +17,7 @@ jobs:
     services:
       # Same image, port and credentials as infra/compose.yaml and .env.development.
       database:
-        image: postgres:19.0-alpine
+        image: postgres:19.0-alpine@sha256:6b82e2d3451fb17269ec8993e3aaad8e02f8d729c8c207a0a3cb83a3e938b6b8
         env:
           POSTGRES_USER: local_user
           POSTGRES_PASSWORD: local_password
@@ -30,11 +30,11 @@ jobs:
           --health-timeout 5s
           --health-retries 10
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: package.json
           cache: npm
