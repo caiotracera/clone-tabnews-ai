@@ -39,3 +39,14 @@ docker compose -f infra/compose.yaml up -d  # local Postgres (credentials in .en
 - Every route (page or API) needs an e2e test in `e2e/` that hits the real
   production server and the real database. No mocks. The server is started once
   by `e2e/global-setup.ts`; read its URL with `inject("baseUrl")`.
+
+## Git workflow
+
+Follow GitHub Flow. Every change reaches `main` through a pull request.
+
+1. Update `main` first (`git switch main && git pull --ff-only --prune`), then
+   create the branch from it.
+2. Push the branch and open a pull request against `main`.
+3. Once the checks pass and the user approves the merge, run
+   `gh pr merge --merge --delete-branch`. It deletes the local and remote branches.
+4. Confirm both are gone with `git fetch --prune && git branch -a`.
