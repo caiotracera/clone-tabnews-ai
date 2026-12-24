@@ -44,6 +44,28 @@
       "test": "recommended"
     }
   },
+  "overrides": [
+    {
+      "includes": ["e2e/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "vitest": {
+                    "importNames": ["vi", "vitest", "*"],
+                    "message": "No mocks in e2e tests: use the real server and database (see AGENTS.md)."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
   "assist": {
     "actions": {
       "source": {

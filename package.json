@@ -8,7 +8,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "biome check",
+    "lint": "biome check --error-on-warnings",
     "format": "biome format --write",
     "test": "vitest run --project unit",
     "prepare": "husky",
@@ -35,7 +35,7 @@
   },
   "lint-staged": {
     "*": [
-      "biome check --write --no-errors-on-unmatched --files-ignore-unknown=true"
+      "biome check --write --error-on-warnings --no-errors-on-unmatched --files-ignore-unknown=true"
     ]
   }
 }
