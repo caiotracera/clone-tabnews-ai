@@ -30,7 +30,7 @@
     "jsdom": "31.3.0",
     "lefthook": "2.3.3",
     "lint-staged": "17.7.1",
-    "typescript": "5.9.3",
+    "typescript": "7.1.2",
     "vitest": "5.1.2"
   },
   "lint-staged": {
